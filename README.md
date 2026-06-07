@@ -1,14 +1,17 @@
 <div align="center">
 
-# Resume Builder
+# Resume Builder — Desktop
 
-**A modern, full-stack resume builder and job platform with live preview, one-click PDF export, and role-based job management.**
+**A modern resume builder and job platform packaged as a native Windows desktop app via Tauri, with live preview, one-click PDF export, and role-based job management.**
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss)](https://tailwindcss.com)
+[![Tauri](https://img.shields.io/badge/Tauri-2-FFC131?logo=tauri)](https://tauri.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+> **This is the desktop branch.** The web-only version lives at [Resume-Builder](https://github.com/Abdullah-Masood-05/Resume-Builder).
 
 </div>
 
@@ -63,10 +66,11 @@ Resume Builder is a fully client-side resume builder and job platform built with
 
 | Technology | Version | Purpose |
 |---|---|---|
-| [Next.js](https://nextjs.org) | 16 | App framework (App Router) |
+| [Next.js](https://nextjs.org) | 16 | App framework (App Router, static export) |
 | [React](https://react.dev) | 19 | UI library |
 | [TypeScript](https://www.typescriptlang.org) | 5 | Type safety |
 | [Tailwind CSS](https://tailwindcss.com) | 4 | Styling |
+| [Tauri](https://tauri.app) | 2 | Native desktop shell (Rust + WebView2) |
 | [@react-pdf/renderer](https://react-pdf.org) | 4 | Client-side PDF generation |
 | [Lucide React](https://lucide.dev) | latest | Icons |
 | [React Icons](https://react-icons.github.io/react-icons) | 5 | Additional icons |
@@ -127,41 +131,57 @@ Resume Builder/
 ### Prerequisites
 
 - [Node.js](https://nodejs.org) ≥ 18
-- [Bun](https://bun.sh) ≥ 1.1 *(recommended)* — or npm / yarn / pnpm
+- [Bun](https://bun.sh) ≥ 1.1
+- [Rust](https://rustup.rs) (stable toolchain) — required by Tauri to compile the native shell
+- [WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) — pre-installed on Windows 10/11
 
 ### Installation
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/Resume Builder.git
-cd Resume Builder
+git clone https://github.com/Abdullah-Masood-05/resume-builder-desktop.git
+cd resume-builder-desktop
 
-# 2. Install dependencies
+# 2. Install JS dependencies
 bun install
-# or: npm install
-
-# 3. Start the development server
-bun dev
-# or: npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Build for Production
+### Run
 
 ```bash
-bun run build
-bun run start
+# Browser version (Next.js dev server — no Rust compilation)
+bun rundev
+
+# Desktop app with hot reload (compiles Rust on first run, ~2 min)
+bun tauri dev
+```
+
+### Build installer
+
+```bash
+bun tauri build
+# Outputs: src-tauri/target/release/bundle/msi/Resume Builder_*.msi
 ```
 
 ### Available Scripts
 
 | Script | Description |
 |---|---|
-| `bun dev` | Start the development server |
-| `bun run build` | Build for production |
-| `bun run start` | Start the production server |
+| `bun rundev` | Browser version at localhost:3000 |
+| `bun tauri dev` | Desktop app with hot reload |
+| `bun tauri build` | Build production `.msi` installer |
+| `bun run build` | Static Next.js export (to `out/`) |
 | `bun run lint` | Run ESLint |
+
+### Sync updates from the web app
+
+This repo tracks the web frontend as an upstream remote:
+
+```bash
+git fetch frontend
+git rebase frontend/main
+git push
+```
 
 ---
 
@@ -227,9 +247,12 @@ Please make sure the project builds (`bun run build`) and lints (`bun run lint`)
 - [x] Job posting & browsing platform
 - [x] Application submission & tracking
 - [x] Shared UI component library
-- [x] Cloud resume storage
 - [x] Additional template designs
 - [x] Mobile responsiveness
+- [x] Tauri desktop app (Windows)
+- [ ] macOS / Linux desktop builds
+- [ ] Native file system save/load for resumes
+- [ ] Auto-updater
 - [ ] ATS score / keyword analysis
 - [ ] Import from LinkedIn / JSON Resume
 - [ ] Multi-page PDF support
